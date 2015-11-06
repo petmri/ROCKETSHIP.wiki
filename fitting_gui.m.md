@@ -51,3 +51,7 @@ Specifies the type of fitting to use
 * ADC Linear Fast:
 
 ## Estimated r^2 map
+To speed up processing, an initial linear fit is performed an the r^2 (coefficient of determination) value is calculated. If the fit has a very low r^2 value, the more time intensive exponential fitting will not be performed. This can accelerate the processing without requiring that the background noise areas be manually removed.
+* r^2 threshold: all values with an r^2 value lower than this value will not be fit, not applicable for "linear fast" options. If an estimated r^2 map has been calculated, voxels that will be kept with the current threshold are marked in red.
+* Slice: slice of r^2 map that is currently being displayed
+* Run/Update Estimate: calculates an r^2 map using the "linear fast" option, this is visualized above and is used to set the r^2 threshold properly
