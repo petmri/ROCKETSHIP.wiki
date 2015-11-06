@@ -29,9 +29,10 @@ Other Publications using ROCKETSHIP
 
 ## Quick Start
 1. Clone ROCKETSHIP `git clone --recursive https://github.com/petmri/ROCKETSHIP.git`
-1. Add ROCKETSHIP folder to Matlab path
-2. Calculate T1 maps with script `run_parametric.m`
-3. Calculate DCE maps with script `run_dce.m`
+2. Add ROCKETSHIP folder to Matlab path
+3. Calculate T1 maps with script `run_parametric.m`
+4. Check T1 maps with script `run_analysis.m`
+5. Calculate DCE maps with script `run_dce.m`
 
 ## Walk throughs
 * [[Parametric (T1, T2, ADC fitting) help | fitting_gui.m]]
