@@ -13,10 +13,15 @@ Welcome to the ROCKETSHIP wiki!
 * Computer:
  - Some of the processing is very CPU intensive, a modern multi-core (≥4) processor, while not required, helps keep the processing time reasonable (heavily dependent on image matrix size).
 
-## Walk throughs
-* [[DCE help | dce.m]]
-* [[Parametric Scripts (T1, T2, ADC fitting) | fitting_gui.m]]
+## Quick Start
+1. Clone ROCKETSHIP `git clone --recursive https://github.com/petmri/ROCKETSHIP.git`
+1. Add ROCKETSHIP folder to Matlab path
+2. Calculate T1 maps with script `run_parametric.m`
+3. Calculate DCE maps with script `run_dce.m`
 
+## Walk throughs
+* [[Parametric (T1, T2, ADC fitting) help | fitting_gui.m]]
+* [[DCE help | dce.m]]
 
 ## Additional Help
 This remains a work in progress. If you need help and can't find it here please contact Sam Barnes sabarnes@llu.edu. 
