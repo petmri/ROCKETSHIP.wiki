@@ -17,5 +17,5 @@ Noise handling used for SNR calculation to exclude noisy AIF voxels from analysi
 * Derive noise from corner square: derive noise from top left region of image in a square of defined size.
 
 ### Image Parameters
-TR: dynamic series repetition time TR (in ms)
-FA: dynamic series flip angle (in degrees)
+* TR: dynamic series repetition time TR (in ms)
+* FA: dynamic series flip angle (in degrees)
