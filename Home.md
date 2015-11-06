@@ -1,4 +1,18 @@
-Welcome to the ROCKETSHIP wiki!
+Welcome to the ROCKETSHIP wiki! 
+
+## ROCKETSHIP Papers
+If you use ROCKETSHIP in your project please reference 
+
+[Ng et al. ROCKETSHIP: a flexible and modular software tool for the planning, processing and analysis of dynamic MRI studies. BMC Med Img 2015](https://doi.org/10.1186/s12880-015-0062-3)
+
+in any papers. This reference also has detailed information about the various DCE models used in this project. If you are pursing BBB applications please consider these papers for parameter suggestions
+
+[Barnes et al. Optimal acquisition and modeling parameters for accurate assessment of low Ktrans blood-brain barrier permeability using dynamic contrast-enhanced MRI. MRM 2015](http://www.ncbi.nlm.nih.gov/pubmed/26077645)
+
+[Montagne et al. Blood-brain barrier breakdown in the aging human hippocampus. Neuron 2015](http://www.ncbi.nlm.nih.gov/pubmed/25611508)
+
+Other Publications using ROCKETSHIP
+* Sta Maria et al. Low Dose Focused Ultrasound Induces Enhanced Tumor Accumulation of Natural Killer Cells. PLOS One 2015
 
 ## ROCKETSHIP Requirements:
 * Matlab Version
