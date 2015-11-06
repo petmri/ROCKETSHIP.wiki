@@ -19,3 +19,65 @@ Noise handling used for SNR calculation to exclude noisy AIF voxels from analysi
 ### Image Parameters
 * TR: dynamic series repetition time TR (in ms)
 * FA: dynamic series flip angle (in degrees)
+* Hematocrit: subject hematocit level, used for converting from blood concentrations to plasma concentrations
+* SNR for AIF filter: all AIF voxels with SNR lower than this will be removed
+* End Baseline, image num: the image number of the last baseline image before contrast arrival. if -1 will be asked to select from AIF plot, if -2 will be automatically determined
+* Drift correction: Scanner drift correction will be applied, an constant intensity phantom must be visible in image for correction. All signal intensities are normalized in time based on the visible phantom.
+* Contrast agent r1: relaxivity on contrast agent used see [Shen et al.](http://www.ncbi.nlm.nih.gov/pubmed/25658049)
+* Injection Duration (number images): how long the injection lasted in number of images, used for auto AIF selection
+
+### AIF Selection
+* ROI defined: AIF defined by user input ROI, T1 value taken from T1 map or AIF ROI file
+* ROI w/ Static T1: AIF defined by user input ROI, T1 value defined here
+* Auto: automatically finds voxels that look most like a typical AIF (fast rise, slow decay), T1 value taken from T1 map
+* Auto: automatically finds voxels that look most like a typical AIF (fast rise, slow decay), T1 value defined here
+* Blood T1: defines a static pre T1 value to use for the AIF, in ms
+
+## Run B
+This defines the timing parameters for analysis, and derives the AIF curve to be used. Requires output from Part A.
+
+### Results of A
+Select the *.mat file saved from Part A
+
+### AIF
+* Raw AIF: uses the raw datapoints
+* Fitted AIF: fits the raw datapoints to a linear upslope and bi-exponential decay model, uses the fitted values for DCE calculation, can reduce noise, can reduce accuracy.
+* Import AIF: import a saved AIF from a *.mat file. Can use results from a previously run Part B, if defined manually must contain the variables:
+ - Cp_use - contains the AIF concentration dynamic curve in mM
+ - Stlv_use - contains the AIF signal intensity dynamic curve in a.u., only used for AUC calculations
+ - import_timer - contains the time vector specifying the time, in minutes, of each data point
+ - import_start - specifies the end of the baseline / the start of the bolus arrival, in minutes
+* Create average AIF: reads the AIF from multiple *.mat files (take from multiple subjects), and averages them together to create a single average AIF to use.
+* Analysis Interval: restrict the DCE analysis to specified time interval, in min. For no restriction use 0 for start and end.
+* Injection Duration: specify start and end of _BOLUS ARRIVAL_ in minutes. Used for AIF fitting only.
+* Time resolution: temporal resolution of dynamic series, in seconds
+* Manual time vector: load time vector from specified *.mat file. Useful for defining dynamic series with unequally spaced time points. *.mat file must contain variable "timer" with is the time vector, in minutes.
+
+## Run D
+There is no Part C (historical reasons). Part D calculates the DCE maps, it requires as input the results of Part B. 
+### Results of B
+Select the *.mat file saved from part B
+### Select DCE models
+* Tofts
+* Patlak
+* FXR
+* Tofts w/ Vp
+* Nested Model
+* Tissue Uptake
+* 2CXM
+* Area under curve
+
+### Smoothing
+Smoothing can be performed in time, or in plane (XY directions). 
+* Time smoothing is not typically recommended as the DCE fittings effectively smooths in the time dimension. Robust Local Regression time smoothing can be useful for removing outlier points in the time curve (from motion, artifact, etc.) to keep them from influencing the fit.
+* XY smooth size: specify the standard deviation (in voxels) of a kernel for Gaussian smoothing in XY.
+
+### Fitting
+* ROIs to fit: specify an ROI to perform a single fit on. All voxels in the ROI will be averaged together at each time point, then a single DCE fit will be performed on the resulting time curve. ROI can be defined as an ImageJ ROI file (*.roi), or a NIFTI file, treated as a binary mask.
+* Fit all voxels: perform a DCE fit on every voxel, time intensive.
+
+### Number CPUs
+Specify the number of workers to use in the DCE fitting. 0 will automatically set to max number allowed (number of available cores), -1 will set to max-1 (available cores - 1). -1 is useful for long processing when you still need to use the computer while processing.
+
+## Run E
+Runs the `fitting_analysis.m` script. Is used
