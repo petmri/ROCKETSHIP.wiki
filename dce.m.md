@@ -58,6 +58,7 @@ There is no Part C (historical reasons). Part D calculates the DCE maps, it requ
 ### Results of B
 Select the *.mat file saved from part B
 ### Select DCE models
+Multiple models can be selected, an output file will be generated for each model.
 * Tofts
 * Patlak
 * FXR
@@ -80,4 +81,18 @@ Smoothing can be performed in time, or in plane (XY directions).
 Specify the number of workers to use in the DCE fitting. 0 will automatically set to max number allowed (number of available cores), -1 will set to max-1 (available cores - 1). -1 is useful for long processing when you still need to use the computer while processing.
 
 ## Run E
-Runs the `fitting_analysis.m` script. Is used
+Runs the `fitting_analysis.m` script. Is used to analyses the time curves and DCE fits.
+### Fitting Results
+* Models to Analyze: Input the *.mat files that were saved from Part D
+* Voxel Selection Image: for voxel analysis, image that will be displayed to allow selection of which voxel to analysis, usually one of the DCE parametric maps (such as Ktrans), or the T1 map.
+### Fitting Analysis
+* ROI List: List of ROI results, if no ROIs were processed in Part D this will be empty. Click on a ROI here to launch the results analysis.
+* Show original unsmoothed data: show unsmoothed time curve if time smoothing was used.
+* Show 95% confidence interval curves: shows 95% confidence interval fit curve
+* Run Voxel Analysis: launches voxel analysis tool
+### Statistical Model Comparison
+* Run Akaike: compare models using Akaike information criteria see [Glatting et al.](http://www.ncbi.nlm.nih.gov/pubmed/18072493)
+* Run F Test: compare models using F test see [Glatting et al.](http://www.ncbi.nlm.nih.gov/pubmed/18072493)
+* Run FMI/FRI compare models using FMI/FRI see [Balvay et al.](http://www.ncbi.nlm.nih.gov/pubmed/16155897)
+* Perform ROI Comparison: run stats on ROI results
+* Perform Voxel Comparison: run stats on voxel results
