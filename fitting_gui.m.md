@@ -10,13 +10,44 @@ The parametric fitting has the option to queue up many jobs and run the sequenti
 
 ## Email and CPUs
 An email can be sent when all jobs have completed. For this option to work the file the file "email_preferences.txt" must be created an configured. For syntax look at the included file "email_preferences_example.txt". This file specifies a GMail account that the emails will be sent from, and file should be placed in the parametric_scripts folder.
+* Email to alert: email address that will be alerted when job is finished
+* Number CPUs: Specifies number of Matlab "workers" that will be used to complete the job. Recommended to set to number of cores available for processing.
 
 ## Job Information Logging
+Specifies what data structures (*.mat files) and what logs to save
+* Save text log?: save a *.txt file with the log output for every dataset job
+* Email log?: will email log files to email specified above
+* Save Data structures log?: Will save the *.mat file will all relevant variables after data processing is finished. Useful for saving the finished data in a format that makes additional processing easy.
+* Save batch log?: Saves a log file for the entire batch run, relevant when running multiple dataset jobs
+* Select old Data structure: selects a *.mat file from a configured "Dataset" to rerun.
 
 ## Files for Dataset #
+Select files to processing, only NIFTI format is supported. "Up" "Down" buttons can be used to change file order if multiple files are required (e.g. one file for each FA). Only add multiple files here if they are part of a single fitting, to queue up multiple jobs use the "Add Datasets" option.
 
 ## Data Order and Other Parameters
+* Data Order: selects what order the Z dimension and the parameter "N" dimension are in for 4D datasets. If the different parameters in seperate files (e.g. one file for each FA), select "X, Y, Z / File".
+* TE/TR/FA/TI/B Value list: list the parameter values that were collected for the desired fitting, must be in the same order that they appear in the dataset
+* TR: For T1 multi FA only, specify the TR used, in ms
+* Only Odd Echoes: For T2/T2* fitting, only uses the odd echoes in the fitting, useful to correct for eddy currents if echoes were collected on positive and negative gradient lobes.
+* Fit all voxels: fit a parametric value for each individual voxel in the image
+* Output file basename: name of output file
+
 
 ## Fit Type
+Specifies the type of fitting to use
+* T2 Linear Weighted:
+* T2 Exponential:
+* T2 Exp + C:
+* T2 Linear Fast:
+
+* T1 Multi TR:
+* T1 Multi FA Exponential:
+* T1 Multi FA Linear:
+* T1 Multi TI:
+
+* ADC Linear Weighted: 
+* ADC Exponential:
+* ADC Linear Simple:
+* ADC Linear Fast:
 
 ## Estimated r^2 map
