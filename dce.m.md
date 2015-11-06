@@ -55,17 +55,19 @@ Select the *.mat file saved from Part A
 
 ## Run D
 There is no Part C (historical reasons). Part D calculates the DCE maps, it requires as input the results of Part B. 
+
 ### Results of B
 Select the *.mat file saved from part B
+
 ### Select DCE models
-Multiple models can be selected, an output file will be generated for each model.
-* Tofts
-* Patlak
-* FXR
-* Tofts w/ Vp
-* Nested Model
-* Tissue Uptake
-* 2CXM
+For details on each model, formula,s and references see [Ng et al.](https://doi.org/10.1186/s12880-015-0062-3) Multiple models can be selected, an output file will be generated for each model.
+* Tofts: Ktrans, Ve
+* Patlak: Ktrans, Vp
+* FXR: Shutter speed model see [Zhou et al.](http://www.ncbi.nlm.nih.gov/pubmed/15282806)
+* Tofts w/ Vp: Ktrans, Ve, Vp
+* Nested Model: Variable
+* Tissue Uptake: Ktrans, Fp
+* 2CXM: Ktrans, Ve, Vp, Fp
 * Area under curve
 
 ### Smoothing
@@ -81,15 +83,18 @@ Smoothing can be performed in time, or in plane (XY directions).
 Specify the number of workers to use in the DCE fitting. 0 will automatically set to max number allowed (number of available cores), -1 will set to max-1 (available cores - 1). -1 is useful for long processing when you still need to use the computer while processing.
 
 ## Run E
-Runs the `fitting_analysis.m` script. Is used to analyses the time curves and DCE fits.
+Runs the `fitting_analysis.m` script. This is used to analyze the time curves and DCE fits.
+
 ### Fitting Results
 * Models to Analyze: Input the *.mat files that were saved from Part D
 * Voxel Selection Image: for voxel analysis, image that will be displayed to allow selection of which voxel to analysis, usually one of the DCE parametric maps (such as Ktrans), or the T1 map.
+
 ### Fitting Analysis
 * ROI List: List of ROI results, if no ROIs were processed in Part D this will be empty. Click on a ROI here to launch the results analysis.
 * Show original unsmoothed data: show unsmoothed time curve if time smoothing was used.
 * Show 95% confidence interval curves: shows 95% confidence interval fit curve
 * Run Voxel Analysis: launches voxel analysis tool
+
 ### Statistical Model Comparison
 * Run Akaike: compare models using Akaike information criteria see [Glatting et al.](http://www.ncbi.nlm.nih.gov/pubmed/18072493)
 * Run F Test: compare models using F test see [Glatting et al.](http://www.ncbi.nlm.nih.gov/pubmed/18072493)
