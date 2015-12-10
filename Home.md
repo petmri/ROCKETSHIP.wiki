@@ -17,7 +17,8 @@ Other Publications using ROCKETSHIP
 ## ROCKETSHIP Requirements:
 * Matlab Version
  - Verified Working: Matlab 2014a, 2014b
- - Will _Not_ Work: Matlab 2011, 2015b (support for 2015b is being worked on)
+ - Should Work: Matlab 2015a, 2015b (please let me know if you have tried this)
+ - Will _Not_ Work: Matlab 2011
 * Toolboxes:
  - Curve fitting
  - Parallel
