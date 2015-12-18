@@ -12,7 +12,7 @@ in any papers. This reference also has detailed information about the various DC
 [Montagne et al. Blood-brain barrier breakdown in the aging human hippocampus. Neuron 2015](http://www.ncbi.nlm.nih.gov/pubmed/25611508)
 
 Other Publications using ROCKETSHIP
-* Sta Maria et al. Low Dose Focused Ultrasound Induces Enhanced Tumor Accumulation of Natural Killer Cells. PLOS One 2015
+* [Sta Maria et al. Low Dose Focused Ultrasound Induces Enhanced Tumor Accumulation of Natural Killer Cells. PLOS One 2015](http://doi.org/10.1371/journal.pone.0142767)
 
 ## ROCKETSHIP Requirements:
 * Matlab Version
