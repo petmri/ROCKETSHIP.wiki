@@ -37,7 +37,7 @@ Other Publications using ROCKETSHIP
 
 ## Walk throughs
 * [[Parametric (T1, T2, ADC fitting) help | fitting_gui.m]]
-* [[DCE help | dce.m]]
+* [[DCE help | DCE-Walkthrough]]
 
 ## Additional Help
 This remains a work in progress. If you need help and can't find it here please contact Sam Barnes sabarnes@llu.edu. 
