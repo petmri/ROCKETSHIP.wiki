@@ -60,7 +60,7 @@ There is no Part C (historical reasons). Part D calculates the DCE maps, it requ
 Select the *.mat file saved from part B
 
 ### Select DCE models
-For details on each model, formula,s and references see [Ng et al.](https://doi.org/10.1186/s12880-015-0062-3) Multiple models can be selected, an output file will be generated for each model.
+For details on each model, formulas, and references see [Ng et al.](https://doi.org/10.1186/s12880-015-0062-3) Multiple models can be selected, an output file will be generated for each model.
 * Tofts: Ktrans, Ve
 * Patlak: Ktrans, Vp
 * FXR: Shutter speed model see [Zhou et al.](http://www.ncbi.nlm.nih.gov/pubmed/15282806)
