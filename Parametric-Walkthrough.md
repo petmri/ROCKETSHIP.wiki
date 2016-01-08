@@ -1,5 +1,5 @@
-# fitting_gui.m
-This is the main script for parametric fitting of T1, T2/T2*, and ADC data. It is included in ROCKETSHIP as a [submodule](https://git-scm.com/docs/git-submodule), it is part of the [parametric_scripts](https://github.com/petmri/parametric_scripts) github project. If you are missing these files, when you clone ROCKETSHIP use the command: 
+# run_parametric.m and fitting_gui.m
+run_parametric.m adds required paths to your Matlab path then runs fitting_gui.m which is the main script for parametric fitting of T1, T2/T2*, and ADC data. The parametric fitting is included in ROCKETSHIP as a [submodule](https://git-scm.com/docs/git-submodule), it is part of the [parametric_scripts](https://github.com/petmri/parametric_scripts) github project. If you are missing these files, when you clone ROCKETSHIP use the command: 
 
 `git clone --recursive https://github.com/petmri/ROCKETSHIP.git` 
 
