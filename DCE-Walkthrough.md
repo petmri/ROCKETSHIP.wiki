@@ -1,5 +1,5 @@
-# dce.m
-This is the main script for DCE processing. The DCE processing is broken into four steps: A, B, D, and E.
+# dce.m and run_dce.m
+dce.m is the main script for DCE processing, run_dce.m simply adds all required paths to your Matlab path, then runs dce.m. The DCE processing is broken into four steps: A, B, D, and E.
 
 ## Run A
 This section loads all of the input images and ROI files, it then calculates the concentration vs. time curves. 
