@@ -7,10 +7,12 @@ This section loads all of the input images and ROI files, it then calculates the
 ### Input dynamic datasets
 Load the dynamic MRI images, usually a series of T1-weighted images. DICOM and NIFTI files are supported. "File Order" selects what order the "Z" dimension and time "t" dimension are.
 
-### Select T1 files ...
+### Select T1 and ROI files ...
 * Select AIF/RR: defines what region to get the arterial input function (AIF) or reference region (RR) from the dynamic series. This can be a simple binary mask, with 1 in the AIF/RR region and zero elsewhere; or a T1 map, where the AIF/RR region contains valid T1 values (in ms), and all other regions are zero.
 * Select ROI: defines the region where analysis can be performed, is used to mask out uninteresting anatomy and noise regions to save on processing time. This can be a simple binary mask, with 1 in the AIF/RR region and zero elsewhere; or a T1 map, where the AIF/RR region contains valid T1 values (in ms), and all other regions are zero.
 * Select T1 map: if "Mask" was chosen for either of the above steps it is necessary to input a T1 map to define the T1 values for the tissues and AIF/RR. Units of ms, if in sec will attempt to auto detect and convert to ms.
+* Select Drift ROI: optional, defines a region of the image to use for drift correction. This must have constant signal intensity over the entirety of the scan (i.e. a vial of water with Gd), any tissue will not work as there is always some uptake of contrast agent. Scanner drift correction will be applied. All signal intensities are normalized in time based on the visible phantom.
+* * Global drift correction: Calculate a single drift correction factor to be applied to the entire image. Otherwise a different correction factor will be calculated and applied for each slice (if a slice doesn't have any visible drift phantom it will search for the nearest slice that does and use that).
 
 Noise handling used for SNR calculation to exclude noisy AIF voxels from analysis. 
 * Pick noise file: select binary mask image that defines a region of air that contains only noise.
@@ -22,7 +24,6 @@ Noise handling used for SNR calculation to exclude noisy AIF voxels from analysi
 * Hematocrit: subject hematocit level, used for converting from blood concentrations to plasma concentrations
 * SNR for AIF filter: all AIF voxels with SNR lower than this will be removed
 * End Baseline, image num: the image number of the last baseline image before contrast arrival. if -1 will be asked to select from AIF plot, if -2 will be automatically determined
-* Drift correction: Scanner drift correction will be applied, an constant intensity phantom must be visible in image for correction. All signal intensities are normalized in time based on the visible phantom.
 * Contrast agent r1: relaxivity on contrast agent used see [Shen et al.](http://www.ncbi.nlm.nih.gov/pubmed/25658049)
 * Injection Duration (number images): how long the injection lasted in number of images, used for auto AIF selection
 
