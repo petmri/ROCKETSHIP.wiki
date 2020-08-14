@@ -26,16 +26,16 @@ Other Publications using ROCKETSHIP for a more complete list see [google scholar
 
 ## ROCKETSHIP Requirements:
 * Matlab Version
- - Verified Working: Matlab 2014a to 2020a
- - Will _Not_ Work: Matlab 2011
+  * Verified Working: Matlab 2014a to 2020a
+  * Will _Not_ Work: Matlab 2011
 * Toolboxes:
- - Curve fitting
- - Parallel
- - Statistics
- - Image processing
- - Optimization (currently required for some functions, working to remove this requirement)
+  * Curve fitting
+  * Parallel
+  * Statistics
+  * Image processing
+  * Optimization (currently required for some functions, working to remove this requirement)
 * Computer:
- - Some of the processing is very CPU intensive, a modern multi-core (≥4) processor, while not required, helps keep the processing time reasonable (heavily dependent on image matrix size).
+  * Some of the processing is very CPU intensive, a modern multi-core (≥4) processor, while not required, helps keep the processing time reasonable (heavily dependent on image matrix size).
 
 ## File formats
 ROCKETSHIP prefers all images to be input in the NIFTI format. DCE fitting does have some limited support for directly processing DICOM images, but it is recommended to convert from DICOM to NIFTI first, then use the NIFTI images for all processing. Additionally the parametric fitting (T1, T2, ADC) requires NIFTI files. To convert from DICOM to NIFTI we recommend using the [dcm2nii tool](http://www.mccauslandcenter.sc.edu/mricro/mricron/dcm2nii.html) that comes with MRIcron, it is available for Windows, Linux, and Mac and is easy to use (although any converter can be used). For dcm2nii select the FSL 4D NIFTI format. Compressed NIFTI images (.nii.gz) can be read by ROCKETSHIP, but not written.
