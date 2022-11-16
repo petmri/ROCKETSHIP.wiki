@@ -1,5 +1,19 @@
-# dce.m and run_dce.m
-dce.m is the main script for DCE processing, run_dce.m simply adds all required paths to your Matlab path, then runs dce.m. The DCE processing is broken into four steps: A, B, D, and E.
+# Launch ROCKETSHIP
+The main rocketship folder should be added to your matlab path. Then launch the DCE processing one of three ways:
+
+\>>rocketship
+
+This launches a GUI where you can selection DCE
+
+\>>run_dce
+
+This adds the required subfolders to your path the launches the DCE processing
+
+\>>dce
+
+This launches the DCE processing directly, only use if you have added the appropariate subfolders to your path. 
+
+The DCE processing is broken into four steps: A, B, D, and E.
 
 ## Run A
 This section loads all of the input images and ROI files, it then calculates the concentration vs. time curves. 
