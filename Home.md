@@ -51,6 +51,7 @@ ROCKETSHIP prefers all images to be input in the NIFTI format. DCE fitting does 
 ## Walk throughs
 * [[Parametric (T1, T2, ADC fitting) help | Parametric-Walkthrough]]
 * [[DCE help | DCE-Walkthrough]]
+* [[DSC help | DSC-Walkthrough]]
 
 ## Additional Help
 This remains a work in progress. If you need help and can't find it here please contact Sam Barnes sabarnes@llu.edu. 
