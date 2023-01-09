@@ -1,0 +1,24 @@
+# Installing Gpufit
+Significant speed gains can be acquired by utilizing GPU acceleration for computationally intensive portions of this software. This has been achieved by using a [fork](https://github.com/ironictoo/Gpufit) of the [gpufit](https://github.com/gpufit/Gpufit) library, which so far has implemented T1 mapping and various curve fitting models such as Patlak on NVIDIA GPUs (via CUDA).
+
+It is highly recommended to enable GPU acceleration so that you may enjoy a huge decrease in runtime with marginally greater or equal accuracy.
+
+## Building from source
+#### _Requires CMake_
+1. Clone [our fork of gpufit](https://github.com/ironictoo/Gpufit)
+
+`git clone https://github.com/ironictoo/Gpufit.git`
+
+2. Open [CMake](https://cmake.org/download/) and set the source folder and build folder. Check the models under `GPUFIT` that you wish to use or test. You may hover your cursor over most options to see a brief explanation. 
+
+Enabling too many models, particularly multiple Dixon models, may cause a memory issue.
+
+We recommend checking the `USE_CUBLAS` option if cuBLAS is installed. It is also perfectly fine to leave it unchecked.
+
+3. Click `Configure` and `Generate`. Hopefully there are no errors.
+
+4. Open a terminal in your build folder and compile with `make`.
+
+Gpufit should be compiled and ready to use.
+
+5. Set `gpu_use=1` in `dce/dce_preferences.txt`.This enable GPU use for DCE. T1 mapping auto-detects the GPU.
