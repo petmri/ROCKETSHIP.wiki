@@ -48,10 +48,10 @@ ROCKETSHIP prefers all images to be input in the NIFTI format. DCE fitting does 
 4. Check T1 maps with script `run_analysis.m`
 5. Calculate DCE maps with script `run_dce.m`
 
-## Walk throughs
-* [[Parametric (T1, T2, ADC fitting) help | Parametric-Walkthrough]]
+## Walkthroughs
 * [[DCE help | DCE-Walkthrough]]
 * [[DSC help | DSC-Walkthrough]]
+* [[Parametric (T1, T2, ADC fitting) help | Parametric-Walkthrough]]
 
 ## Additional Help
 This remains a work in progress. If you need help and can't find it here please contact Sam Barnes sabarnes@llu.edu. 
