@@ -19,6 +19,6 @@ We recommend checking the `USE_CUBLAS` option if cuBLAS is installed. It is also
 
 4. Open a terminal in your build folder and compile with `make`.
 
-Gpufit should be compiled and ready to use.
+Gpufit should then be compiled and ready to use.
 
-5. Set `gpu_use=1` in `dce/dce_preferences.txt`.This enable GPU use for DCE. T1 mapping auto-detects the GPU.
+5. Set `gpu_use=1` in `dce/dce_preferences.txt`. This enables GPU use for DCE. T1 mapping auto-detects the GPU.
