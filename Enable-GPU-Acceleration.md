@@ -3,8 +3,13 @@ Significant speed gains can be acquired by utilizing GPU acceleration for comput
 
 It is highly recommended to enable GPU acceleration so that you may enjoy a huge decrease in runtime with marginally greater or equal accuracy.
 
+## Installing via pre-compiled binaries (WIP)
+1. Go to the [release page](https://github.com/ironictoo/Gpufit/releases) and install an appropriate archive for your system.
+
+2. 
+
 ## Building from source
-#### _Requires CMake_
+_Requires CMake_
 1. Clone [our fork of gpufit](https://github.com/ironictoo/Gpufit)
 
 `git clone https://github.com/ironictoo/Gpufit.git`
