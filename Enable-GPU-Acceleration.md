@@ -24,6 +24,6 @@ We recommend checking the `USE_CUBLAS` option if cuBLAS is installed. It is also
 
 4. Open a terminal in your build folder and compile with `make`.
 
-Gpufit should then be compiled and ready to use.
+Gpufit should then be ready for use. The program will attempt to detect if you have an NVIDIA GPU and the Gpufit MATLAB functions.
 
-5. Set `gpu_use=1` in `dce/dce_preferences.txt`. This enables GPU use for DCE. T1 mapping auto-detects the GPU.
+If you wish to use the CPU, you may set `force_cpu = 1` in `dce/dce_preferences.txt`.
