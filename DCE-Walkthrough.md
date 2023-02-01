@@ -26,7 +26,7 @@ Load the dynamic MRI images, usually a series of T1-weighted images. DICOM and N
 * Select ROI: defines the region where analysis can be performed, is used to mask out uninteresting anatomy and noise regions to save on processing time. This can be a simple binary mask, with 1 in the AIF/RR region and zero elsewhere; or a T1 map, where the AIF/RR region contains valid T1 values (in ms), and all other regions are zero.
 * Select T1 map: if "Mask" was chosen for either of the above steps it is necessary to input a T1 map to define the T1 values for the tissues and AIF/RR. Units of ms, if in sec will attempt to auto detect and convert to ms.
 * Select Drift ROI: optional, defines a region of the image to use for drift correction. This must have constant signal intensity over the entirety of the scan (i.e. a vial of water with Gd), any tissue will not work as there is always some uptake of contrast agent. Scanner drift correction will be applied. All signal intensities are normalized in time based on the visible phantom.
-* * Global drift correction: Calculate a single drift correction factor to be applied to the entire image. Otherwise a different correction factor will be calculated and applied for each slice (if a slice doesn't have any visible drift phantom it will search for the nearest slice that does and use that).
+  * Global drift correction: Calculate a single drift correction factor to be applied to the entire image. Otherwise a different correction factor will be calculated and applied for each slice (if a slice doesn't have any visible drift phantom it will search for the nearest slice that does and use that).
 
 Noise handling used for SNR calculation to exclude noisy AIF voxels from analysis. 
 * Pick noise file: select binary mask image that defines a region of air that contains only noise.
@@ -58,10 +58,10 @@ Select the *.mat file saved from Part A
 * Raw AIF: uses the raw datapoints
 * Fitted AIF: fits the raw datapoints to a linear upslope and bi-exponential decay model, uses the fitted values for DCE calculation, can reduce noise, can reduce accuracy.
 * Import AIF: import a saved AIF from a *.mat file. Can use results from a previously run Part B, if defined manually must contain the variables:
- - Cp_use - contains the AIF concentration dynamic curve in mM
- - Stlv_use - contains the AIF signal intensity dynamic curve in a.u., only used for AUC calculations
- - import_timer - contains the time vector specifying the time, in minutes, of each data point
- - import_start - specifies the end of the baseline / the start of the bolus arrival, in minutes
+  - Cp_use - contains the AIF concentration dynamic curve in mM
+  - Stlv_use - contains the AIF signal intensity dynamic curve in a.u., only used for AUC calculations
+  - import_timer - contains the time vector specifying the time, in minutes, of each data point
+  - import_start - specifies the end of the baseline / the start of the bolus arrival, in minutes
 * Create average AIF: reads the AIF from multiple *.mat files (take from multiple subjects), and averages them together to create a single average AIF to use.
 * Analysis Interval: restrict the DCE analysis to specified time interval, in min. For no restriction use 0 for start and end.
 * Injection Duration: specify start and end of _BOLUS ARRIVAL_ in minutes. Used for AIF fitting only.
