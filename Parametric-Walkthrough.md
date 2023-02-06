@@ -37,52 +37,52 @@ Select files to processing, only NIFTI format is supported. "Up" "Down" buttons 
 Specifies the type of fitting to use.
 ### T2
 * T2 Linear Weighted
- - Linearize the decay by taking log(si), then performing a linear fit weighted by the original signal intensity. Faster than exponential, almost as accurate. 
- - Output T2/T2* in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals.
+  - Linearize the decay by taking log(si), then performing a linear fit weighted by the original signal intensity. Faster than exponential, almost as accurate. 
+  - Output T2/T2* in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals.
 * T2 Exponential
- - Fit using non-linear least squares with `A*exp(-N/B)` model
- - Output T2/T2* in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
+  - Fit using non-linear least squares with `A*exp(-N/B)` model
+  - Output T2/T2* in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
 * T2 Exp + C
- - Fit using non-linear least squares with `A*exp(-N/B)+C` model. Used for liver iron quantification, see [Wood et al.](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC1895207/). To improve fitting stability, T2 is first estimated by looking at the ratio of the first and last echoes, if the estimate is <10ms the `A*exp(-N/B)+C` model is used, if the estimate is ≥10ms the `A*exp(-N/B)` model is used.
- - Output T2/T2* in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
+  - Fit using non-linear least squares with `A*exp(-N/B)+C` model. Used for liver iron quantification, see [Wood et al.](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC1895207/). To improve fitting stability, T2 is first estimated by looking at the ratio of the first and last echoes, if the estimate is <10ms the `A*exp(-N/B)+C` model is used, if the estimate is ≥10ms the `A*exp(-N/B)` model is used.
+  - Output T2/T2* in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
 * T2 Linear Fast
- - Linearize the decay by taking log(si), then performing a fast linear fit. Very fast.
- - Output T2/T2* in ms, and r^2 (coefficient of determination).
+  - Linearize the decay by taking log(si), then performing a fast linear fit. Very fast.
+  - Output T2/T2* in ms, and r^2 (coefficient of determination).
 
 ### T1
 * T1 Multi TR:
- - Fit using non-linear least squares with `A*(1-exp(-N/B))` model
- - T1 restricted to 0 - 10000ms
- - Output T1 in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
+  - Fit using non-linear least squares with `A*(1-exp(-N/B))` model
+  - T1 restricted to 0 - 10000ms
+  - Output T1 in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
 * T1 Multi FA Exponential:
- - Fit using non-linear least squares with `A*((1-exp(-TR/B))*sin(N) )/( 1-exp(-TR/B)*cos(N) )` model
- - T1 restricted to 0 - 10000ms
- - Output T1 in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
+  - Fit using non-linear least squares with `A*((1-exp(-TR/B))*sin(N) )/( 1-exp(-TR/B)*cos(N) )` model
+  - T1 restricted to 0 - 10000ms
+  - Output T1 in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
 * T1 Multi FA Linear:
- - Linearize and perform a fast linear fit using 
+  - Linearize and perform a fast linear fit using 
 `y_lin = si./sin(pi/180*N);`
 `x_lin = si./tan(pi/180*N);`
 `T1   = -TR/log(slope);`
- - Output T1 in ms, and r^2 (coefficient of determination),
+  - Output T1 in ms, and r^2 (coefficient of determination),
 * T1 Multi TI:
- - Fit using non-linear least squares with `abs(A*(1-2*exp(-N/B)-exp(-TR/B)))` model
- - T1 restricted to 0 - 10000ms
- - No fast linear fit available, so no acceleration from r^2 estimate and threshold, recommended to trim noise areas
- - Output T1 in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
+  - Fit using non-linear least squares with `abs(A*(1-2*exp(-N/B)-exp(-TR/B)))` model
+  - T1 restricted to 0 - 10000ms
+  - No fast linear fit available, so no acceleration from r^2 estimate and threshold, recommended to trim noise areas
+  - Output T1 in ms, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
 
 ### ADC
 * ADC Linear Weighted
- - Linearize the decay by taking log(si), then performing a linear fit weighted by the original signal intensity. Faster than exponential, almost as accurate. 
- - Output ADC in mm^2/s, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals.
+  - Linearize the decay by taking log(si), then performing a linear fit weighted by the original signal intensity. Faster than exponential, almost as accurate. 
+  - Output ADC in mm^2/s, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals.
 * ADC Exponential
- - Fit using non-linear least squares with `A*exp(-N*B)` model
- - Output ADC in mm^2/s, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
+  - Fit using non-linear least squares with `A*exp(-N*B)` model
+  - Output ADC in mm^2/s, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
 * ADC Linear Simple:
- - Linearize the decay by taking log(si), then performing a linear fit.
- - Output ADC in mm^2/s, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
+  - Linearize the decay by taking log(si), then performing a linear fit.
+  - Output ADC in mm^2/s, sum of squared error, r^2 (coefficient of determination), and 95% confidence intervals
 * ADC Linear Fast:
- - Linearize the decay by taking log(si), then performing a fast linear fit. Very fast.
- - Output ADC in mm^2/s, and r^2 (coefficient of determination).
+  - Linearize the decay by taking log(si), then performing a fast linear fit. Very fast.
+  - Output ADC in mm^2/s, and r^2 (coefficient of determination).
 
 ## Estimated r^2 map
 To speed up processing, an initial linear fit is performed an the r^2 (coefficient of determination) value is calculated. If the fit has a very low r^2 value, the more time intensive exponential fitting will not be performed. This can accelerate the processing without requiring that the background noise areas be manually removed.
