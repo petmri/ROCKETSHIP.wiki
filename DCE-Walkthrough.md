@@ -64,7 +64,7 @@ Select the *.mat file saved from Part A
   - import_start - specifies the end of the baseline / the start of the bolus arrival, in minutes
 * Create average AIF: reads the AIF from multiple *.mat files (take from multiple subjects), and averages them together to create a single average AIF to use.
 * Analysis Interval: restrict the DCE analysis to specified time interval, in min. For no restriction use 0 for start and end.
-* Injection Duration: specify start and end of _BOLUS ARRIVAL_ in minutes. Used for AIF fitting only.
+* Injection Duration: specify start and end of _BOLUS ARRIVAL_ in minutes. Use -1 for either field to automatically determine start/end (takes start as the end of steady state, end as the maximum data point). Used for AIF fitting only.
 * Time resolution: temporal resolution of dynamic series, in seconds
 * Manual time vector: load time vector from specified *.mat file. Useful for defining dynamic series with unequally spaced time points. *.mat file must contain variable "timer" with is the time vector, in minutes.
 
